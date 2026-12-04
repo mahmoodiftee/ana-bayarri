@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ana Bayarri — Model</title>
-<meta name="description" content="Ana Bayarri is a Spanish international model and pageant titleholder from the Valencian Community. Runway, titles, press and bookings.">
+<title>Ana Bayarri — Modelo</title>
+<meta name="description" content="Ana Bayarri es una modelo internacional española con varios títulos en certámenes de belleza, de la Comunitat Valenciana.">
 <meta name="robots" content="index, follow, noimageindex">
-<meta property="og:title" content="Ana Bayarri — Model">
-<meta property="og:description" content="Spanish international model and pageant titleholder from the Valencian Community.">
+<meta property="og:title" content="Ana Bayarri — Modelo">
+<meta property="og:description" content="Modelo internacional española con varios títulos en certámenes de belleza, de la Comunitat Valenciana.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anabayarri.fashion/">
 <meta property="og:image" content="https://anabayarri.fashion/assets/photos/look-06.jpg">
@@ -246,7 +246,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
   <a class="logo" href="#top">Ana Bayarri</a>
   <div class="hr">
     <nav><a href="#top" data-i18n="nav_home"></a><a href="#work" data-i18n="nav_work"></a><a href="#milestones" data-i18n="nav_ms"></a><a href="#about" data-i18n="nav_about"></a><a href="#contact" data-i18n="nav_contact"></a></nav>
-    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="es" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
+    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
 
@@ -417,7 +417,7 @@ en:{
 },
 es:{
  title:"Ana Bayarri — Modelo",desc:"Ana Bayarri es una modelo internacional española y titulada en certámenes de la Comunitat Valenciana. Pasarela, títulos, prensa y contrataciones.",
- nav_home:"Inicio",nav_work:"Trabajo",nav_ms:"Hitos",nav_about:"Sobre mí",nav_contact:"Contacto",
+ nav_home:"Inicio",nav_work:"Trabajo",nav_ms:"Premios",nav_about:"Sobre mí",nav_contact:"Contacto",
  eyebrow:"Modelo de moda y editorial — Valencia",hero_foot:"Representada por Tu Agencia<br>Portfolio 2026",scroll:"Desliza",view:"Ver",
  work_tag:"01 — Portfolio",work_h:"Trabajos <em>seleccionados</em>",c_all:"Todos",c_editorial:"Editorial",c_campaign:"Campaña",c_street:"Calle",
  ms_tag:"02 — Hitos",ms_h:"Pasarelas y <em>títulos</em>",press_tag:"Prensa y campañas",prev:"Anterior",next:"Siguiente",
@@ -436,7 +436,7 @@ es:{
  foot_site:"Web por Tu Estudio",back:"Volver arriba ↑",lb_close:"Cerrar ✕",lb_prev:"← Anterior",lb_next:"Siguiente →",
  notice:"Algunas fotos no se han podido cargar. Ejecuta el script de imágenes (tools/optimize-images.mjs) y comprueba que existe assets/photos."
 }};
-let lang='en';
+let lang='es';
 const loc=v=>v==null?'':(typeof v==='string'?v:v[lang]);
 
 /* ============ BUILD ============ */
@@ -666,7 +666,7 @@ function applyLang(l,save){
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang,true)));
 let saved=null;try{saved=localStorage.getItem('lang')}catch(_){}
-applyLang(saved==='es'||saved==='en'?saved:((navigator.language||'en').toLowerCase().startsWith('es')?'es':'en'));
+applyLang(saved==='en'?'en':'es');
 watch();frame();
 </script>
 </body>
