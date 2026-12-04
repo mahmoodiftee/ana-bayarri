@@ -1,0 +1,11 @@
+{
+  "name": "ava-portfolio-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "optimize": "node optimize-images.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}

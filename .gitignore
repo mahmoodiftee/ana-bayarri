@@ -1,0 +1,7 @@
+.vercel
+.DS_Store
+node_modules
+.env
+.env.*
+# full-size originals: keep local only, the site uses the signed copies in assets/photos
+assets/images/
