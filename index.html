@@ -639,7 +639,7 @@ async function makeCompCard(){
     doc.setFont('helvetica','normal');doc.setFontSize(7.5);grey(120);doc.text(t.rep.toUpperCase(),12,248);
     
     doc.setFont('helvetica','normal');doc.setFontSize(10);grey(40);doc.text(P.email,12,256);if(P.phone)doc.text(P.phone,12,262);
-    doc.setFontSize(8);grey(120);doc.text(doc.splitTextToSize(t.note,110),12,P.phone?275:270);
+    
     if(location.host){doc.setFontSize(10);grey(40);doc.text(location.host,198,256,{align:'right'})}
     doc.setFontSize(7);grey(150);doc.text('© '+new Date().getFullYear()+' '+P.name,12,290);
     doc.text({en:'Not to be reproduced without permission',es:'No reproducir sin permiso'}[lang],198,290,{align:'right'});
