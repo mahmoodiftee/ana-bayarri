@@ -234,6 +234,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0s!important;transition-delay:0s!important}.grain{display:none}}
 .vid{aspect-ratio:9/16;width:min(100%,47svh);max-height:none;margin-inline:auto}
 .vid{aspect-ratio:9/16;height:84svh;width:auto;max-width:100%;margin-inline:auto}
+.field textarea{display:block;overflow:hidden}
 </style>
 </head>
 <body class="lock">
@@ -581,6 +582,9 @@ lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Mat
 
 /* contact form: sent through Web3Forms (free, 250/month) to PROFILE.email */
 const WEB3FORMS_KEY="ab51a614-2f00-4afe-b8c0-21121a505fe8";
+const msg=$('#m');
+msg.addEventListener('input',()=>{msg.style.height='auto';msg.style.height=msg.scrollHeight+msg.offsetHeight-msg.clientHeight+'px'});
+$('#form').addEventListener('reset',()=>{msg.style.height=''});
 $('#form').addEventListener('submit',async e=>{e.preventDefault();
   const out=$('#sent'),btn=$('#form .send');
   const name=$('#n').value.trim(),email=$('#e').value.trim();
