@@ -286,7 +286,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
     <div class="ms-nav rv"><button type="button" id="msPrev" data-i18n-aria="prev" data-cur="mid">←</button><button type="button" id="msNext" data-i18n-aria="next" data-cur="mid">→</button></div>
   </div>
   <div class="ms rv" id="ms"></div>
-  <div class="press rv"><span class="tag" data-i18n="press_tag"></span><div id="press"></div></div>
+  <!-- PRESS (hidden for now) <div class="press rv"><span class="tag" data-i18n="press_tag"></span><div id="press"></div></div> -->
 </section>
 
 <section class="sec" id="about">
@@ -333,7 +333,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
       <p class="sent" id="sent" role="status"></p>
     </form>
   </div>
-  <footer><span>© 2026 Ana Bayarri</span><span data-i18n="foot_site"></span><a href="#top" data-cur="mid" data-i18n="back"></a></footer>
+  <footer><span>© 2026 Ana Bayarri</span><a href="#top" data-cur="mid" data-i18n="back"></a></footer>
 </section>
 </main>
 
@@ -353,13 +353,12 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PROFILE={
   name:"Ana Bayarri",
   heightCm:176,            /* e.g. 165 */
-  shoeEU:null,              /* e.g. 37 */
+  shoeEU:38,              /* e.g. 37 */
   hair:{en:"Blonde",es:"Rubio"},     /* e.g. {en:"Brown",es:"Castaño"} */
   eyes:{en:"Brown",es:"Marrones"},     /* e.g. {en:"Hazel",es:"Avellana"} */
   base:{en:"Valencian Community, Spain",es:"Comunitat Valenciana, España"},
-  agency:"Your Agency",
   email:"anabayarrimodel@gmail.com",
-  instagram:"",             /* full link, e.g. "https://instagram.com/yourhandle" */
+  instagram:"https://www.instagram.com/anabayarri.model",             /* full link, e.g. "https://instagram.com/yourhandle" */
   phone:""
 };
 /* y: year (or {en,es} label), t: title, k: type, href: link (optional), star: highlight */
@@ -386,7 +385,7 @@ const PATTERN=["r45","r23","r45","r34","r45","r23","r34","r45","r23","r45","r34"
 const pad2=i=>String(i+1).padStart(2,'0');
 const works=Array.from({length:PHOTO_COUNT},(_,i)=>({src:`/assets/photos/look-${pad2(i)}.jpg`,r:PATTERN[i%PATTERN.length]}));
 const CARD=[1,3,7,27,0];   /* comp card photos: look-02 (large), look-04, look-08, look-28, look-01 */
-const VIDEO_SRC="https://videos.pexels.com/video-files/7324194/7324194-uhd_1920_1440_25fps.mp4";
+const VIDEO_SRC="/assets/video.mp4";
 /* web-optimised sizes: grid 900px, lightbox 1600px. Never publish originals. */
 const thumb=w=>w.src||`https://images.unsplash.com/photo-${w.id}?w=900&q=65&auto=format&fit=crop`;
 const large=w=>w.big||w.src||`https://images.unsplash.com/photo-${w.id}?w=1600&q=70&auto=format&fit=crop`;
@@ -397,7 +396,7 @@ const T={
 en:{
  title:"Ana Bayarri — Model",desc:"Ana Bayarri is a Spanish international model and pageant titleholder from the Valencian Community. Runway, titles, press and bookings.",
  nav_home:"Home",nav_work:"Work",nav_ms:"Awards",nav_about:"About",nav_contact:"Contact",
- eyebrow:"Fashion & Editorial Model — Valencia",hero_foot:"Represented by Your Agency<br>Portfolio 2026",scroll:"Scroll",view:"View",
+ eyebrow:"Fashion & Editorial Model — Valencia",hero_foot:"Portfolio 2026",scroll:"Scroll",view:"View",
  work_tag:"01 — Portfolio",work_h:"Selected <em>work</em>",c_all:"All",c_editorial:"Editorial",c_campaign:"Campaign",c_street:"Street",
  ms_tag:"02 — Milestones",ms_h:"Runways &amp; <em>titles</em>",press_tag:"Press & campaigns",prev:"Previous",next:"Next",
  about_tag:"03 — About",
@@ -408,7 +407,7 @@ en:{
  s_height:"Height",s_shoe:"Shoe size",s_hair:"Hair",s_eyes:"Eyes",s_base:"Based in",
  book:"Book Ana →",dl:"Download comp card (PDF) ↓",dl_busy:"Preparing PDF…",dl_err:"Couldn’t create the PDF. Check your connection and try again.",
  contact_tag:"04 — Contact",contact_h:"Let’s work<br><em>together</em>.",write:"Write",
- rep:"Representation",cc:"Comp card",bk:"Bookings",note:"Booking enquiries are handled by her agency and family.",
+ rep:"Contact",cc:"Comp card",bk:"Bookings",note:"Booking enquiries are handled by her family.",
  f_name:"Name",f_email:"Email",f_type:"Type of booking",f_msg:"Message",f_send:"Send enquiry",
  o_ed:"Editorial",o_co:"Commercial",o_ru:"Runway",o_ot:"Other",
  f_ok:"Thank you — your message has been sent.",f_sending:"Sending…",f_err:"Something went wrong. Please try again or email anabayarrimodel@gmail.com.",f_bad:"Please enter your name and a valid email.",
@@ -418,7 +417,7 @@ en:{
 es:{
  title:"Ana Bayarri — Modelo",desc:"Ana Bayarri es una modelo internacional española y titulada en certámenes de la Comunitat Valenciana. Pasarela, títulos, prensa y contrataciones.",
  nav_home:"Inicio",nav_work:"Trabajo",nav_ms:"Premios",nav_about:"Sobre mí",nav_contact:"Contacto",
- eyebrow:"Modelo de moda y editorial — Valencia",hero_foot:"Representada por Tu Agencia<br>Portfolio 2026",scroll:"Desliza",view:"Ver",
+ eyebrow:"Modelo de moda y editorial — Valencia",hero_foot:"Portfolio 2026",scroll:"Desliza",view:"Ver",
  work_tag:"01 — Portfolio",work_h:"Trabajos <em>seleccionados</em>",c_all:"Todos",c_editorial:"Editorial",c_campaign:"Campaña",c_street:"Calle",
  ms_tag:"02 — Hitos",ms_h:"Pasarelas y <em>títulos</em>",press_tag:"Prensa y campañas",prev:"Anterior",next:"Siguiente",
  about_tag:"03 — Sobre mí",
@@ -429,7 +428,7 @@ es:{
  s_height:"Estatura",s_shoe:"Calzado",s_hair:"Cabello",s_eyes:"Ojos",s_base:"Residencia",
  book:"Contratar a Ana →",dl:"Descargar comp card (PDF) ↓",dl_busy:"Preparando PDF…",dl_err:"No se pudo crear el PDF. Revisa tu conexión e inténtalo de nuevo.",
  contact_tag:"04 — Contacto",contact_h:"Trabajemos<br><em>juntos</em>.",write:"Escribir",
- rep:"Representación",cc:"Comp card",bk:"Contratación",note:"Las solicitudes de contratación las gestionan su agencia y su familia.",
+ rep:"Contacto",cc:"Comp card",bk:"Contratación",note:"Las solicitudes de contratación las gestiona su familia.",
  f_name:"Nombre",f_email:"Correo electrónico",f_type:"Tipo de contratación",f_msg:"Mensaje",f_send:"Enviar solicitud",
  o_ed:"Editorial",o_co:"Comercial",o_ru:"Pasarela",o_ot:"Otro",
  f_ok:"Gracias — tu mensaje se ha enviado.",f_sending:"Enviando…",f_err:"Algo ha salido mal. Inténtalo de nuevo o escribe a anabayarrimodel@gmail.com.",f_bad:"Introduce tu nombre y un correo electrónico válido.",
@@ -470,6 +469,7 @@ function renderMilestones(){
     return `<${tag} class="ms-item${m.star?' star':''}"${at}>${loc(m.y)?`<div class="ms-y">${loc(m.y)}</div>`:''}<div class="ms-t">${loc(m.t)}</div><div class="ms-k">${loc(m.k)}${m.href?' ↗':''}</div></${tag}>`}).join('')+'</div>';
 }
 function renderPress(){
+  if(!$('#press'))return;
   $('#press').innerHTML=press.map(p=>{
     const tag=p.href?'a':'div',at=p.href?` href="${p.href}" target="_blank" rel="noopener" data-cur="mid"`:'';
     return `<${tag} class="pr"${at}><span class="pr-k">${loc(p.k)}</span><span class="pr-t">${loc(p.t)}</span><span class="pr-o">${loc(p.o)}</span><span class="pr-a">${p.href?'↗':''}</span></${tag}>`}).join('');
@@ -484,7 +484,7 @@ function renderStats(){
 function renderContact(){
   const P=PROFILE,m=$('.mail');m.href='mailto:'+P.email;
   $('#mailLink').href='mailto:'+P.email;const ig=$('#igLink');if(P.instagram){ig.href=P.instagram;ig.hidden=false}m.textContent=P.email;m.dataset.label=T[lang].write;
-  $('#repDd').innerHTML=`${P.agency}<br>${P.email}${P.phone?'<br>'+P.phone:''}`;
+  $('#repDd').innerHTML=`${P.email}${P.phone?'<br>'+P.phone:''}`;
   $('#baseDd').textContent=loc(P.base);
 }
 
@@ -635,8 +635,8 @@ async function makeCompCard(){
     /* representation */
     doc.setDrawColor(200,179,148);doc.setLineWidth(.4);doc.line(12,240,198,240);
     doc.setFont('helvetica','normal');doc.setFontSize(7.5);grey(120);doc.text(t.rep.toUpperCase(),12,248);
-    doc.setFont('helvetica','bold');doc.setFontSize(13);grey(20);doc.text(P.agency,12,256);
-    doc.setFont('helvetica','normal');doc.setFontSize(10);grey(40);doc.text(P.email,12,262);if(P.phone)doc.text(P.phone,12,268);
+    
+    doc.setFont('helvetica','normal');doc.setFontSize(10);grey(40);doc.text(P.email,12,256);if(P.phone)doc.text(P.phone,12,262);
     doc.setFontSize(8);grey(120);doc.text(doc.splitTextToSize(t.note,110),12,P.phone?275:270);
     if(location.host){doc.setFontSize(10);grey(40);doc.text(location.host,198,256,{align:'right'})}
     doc.setFontSize(7);grey(150);doc.text('© '+new Date().getFullYear()+' '+P.name,12,290);
